@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewPulse AI Dashboard</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">R</div>
+        <div>
+          <h2>ReviewPulse</h2>
+          <p>AI Dashboard</p>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-link active">
+          <span>📊</span>
+          Dashboard
+        </a>
+        <a href="#" class="nav-link">
+          <span>💬</span>
+          Reviews
+        </a>
+        <a href="#" class="nav-link">
+          <span>📦</span>
+          Products
+        </a>
+        <a href="#" class="nav-link">
+          <span>🛒</span>
+          Platforms
+        </a>
+        <a href="#" class="nav-link">
+          <span>⚠️</span>
+          Complaints
+        </a>
+        <a href="#" class="nav-link">
+          <span>🤖</span>
+          AI Insights
+        </a>
+        <a href="#" class="nav-link">
+          <span>🚨</span>
+          Alerts
+        </a>
+        <a href="#" class="nav-link">
+          <span>📄</span>
+          Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="upgrade-card">
+          <p>AI Monthly Report</p>
+          <button>Generate</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="menu-btn" id="menuBtn">☰</button>
+          <div>
+            <h1>ReviewPulse AI</h1>
+            <p>AI-powered review intelligence dashboard for ecommerce brands</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <select>
+            <option>This Month</option>
+            <option>Last 7 Days</option>
+            <option>Last Month</option>
+          </select>
+
+          <select>
+            <option>All Platforms</option>
+            <option>Amazon</option>
+            <option>Flipkart</option>
+            <option>Shopify</option>
+            <option>Myntra</option>
+            <option>Google</option>
+            <option>Website</option>
+          </select>
+
+          <select>
+            <option>All Products</option>
+            <option>Aloe Glow Face Serum</option>
+            <option>SoundBeat Wireless Earbuds</option>
+            <option>FlexFit Cotton T-Shirt</option>
+            <option>Running Shoes</option>
+          </select>
+
+          <button class="primary-btn">Export Report</button>
+        </div>
+      </header>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <p>Total Reviews</p>
+            <span class="badge green">+14%</span>
+          </div>
+          <h2>12,480</h2>
+          <p class="kpi-note">Across 6 platforms</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <p>Average Rating</p>
+            <span class="badge red">-0.2</span>
+          </div>
+          <h2>4.1 / 5</h2>
+          <p class="kpi-note">Slight drop this month</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <p>Positive Reviews</p>
+            <span class="badge green">63.2%</span>
+          </div>
+          <h2>7,890</h2>
+          <p class="kpi-note">Customers mostly satisfied</p>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <p>Urgent Replies</p>
+            <span class="badge orange">High</span>
+          </div>
+          <h2>126</h2>
+          <p class="kpi-note">Need response today</p>
+        </div>
+      </section>
+
+      <!-- Charts and AI Summary -->
+      <section class="dashboard-grid two-column">
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h3>Sentiment Analysis</h3>
+              <p>Positive, neutral and negative reviews this month</p>
+            </div>
+          </div>
+          <canvas id="sentimentChart"></canvas>
+        </div>
+
+        <div class="card ai-summary-card">
+          <div class="card-header">
+            <div>
+              <h3>AI Monthly Review Summary</h3>
+              <p>Generated from 12,480 customer reviews</p>
+            </div>
+            <span class="ai-chip">AI</span>
+          </div>
+
+          <div class="summary-content">
+            <p>
+              This month, <strong>Nivara Lifestyle</strong> received
+              <strong>12,480 reviews</strong> across Amazon, Flipkart,
+              Shopify, Myntra, Google and its website.
+            </p>
+
+            <p>
+              Overall sentiment is positive, but negative reviews increased
+              due to <strong>packaging leakage</strong>, <strong>late delivery</strong>,
+              and <strong>size mismatch</strong>.
+            </p>
+
+            <div class="summary-highlight">
+              <span>Main risk</span>
+              <strong>Packaging damage for Aloe Glow Face Serum on Amazon</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform and Complaints -->
+      <section class="dashboard-grid two-column">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Platform-wise Review Breakdown</h3>
+              <p>Review volume and reputation by platform</p>
+            </div>
+          </div>
+
+          <div class="platform-list">
+            <div class="platform-item">
+              <div>
+                <h4>Amazon</h4>
+                <p>4,650 reviews</p>
+              </div>
+              <div class="platform-rating">4.1 ★</div>
+              <div class="progress">
+                <span style="width: 82%"></span>
+              </div>
+            </div>
+
+            <div class="platform-item warning">
+              <div>
+                <h4>Flipkart</h4>
+                <p>3,080 reviews</p>
+              </div>
+              <div class="platform-rating">3.7 ★</div>
+              <div class="progress">
+                <span style="width: 68%"></span>
+              </div>
+            </div>
+
+            <div class="platform-item">
+              <div>
+                <h4>Shopify</h4>
+                <p>1,420 reviews</p>
+              </div>
+              <div class="platform-rating">4.4 ★</div>
+              <div class="progress">
+                <span style="width: 90%"></span>
+              </div>
+            </div>
+
+            <div class="platform-item">
+              <div>
+                <h4>Myntra</h4>
+                <p>1,260 reviews</p>
+              </div>
+              <div class="platform-rating">4.0 ★</div>
+              <div class="progress">
+                <span style="width: 78%"></span>
+              </div>
+            </div>
+
+            <div class="platform-item warning">
+              <div>
+                <h4>Google</h4>
+                <p>1,050 reviews</p>
+              </div>
+              <div class="platform-rating">3.9 ★</div>
+              <div class="progress">
+                <span style="width: 74%"></span>
+              </div>
+            </div>
+
+            <div class="platform-item">
+              <div>
+                <h4>Website</h4>
+                <p>1,020 reviews</p>
+              </div>
+              <div class="platform-rating">4.3 ★</div>
+              <div class="progress">
+                <span style="width: 88%"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card chart-card">
+          <div class="card-header">
+            <div>
+              <h3>Top Customer Complaints</h3>
+              <p>Repeated issues detected by AI</p>
+            </div>
+          </div>
+          <canvas id="complaintsChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Recent Reviews Table -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h3>Recent Reviews</h3>
+            <p>Latest customer feedback across all connected platforms</p>
+          </div>
+          <button class="secondary-btn">View All</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Customer</th>
+                <th>Platform</th>
+                <th>Product</th>
+                <th>Rating</th>
+                <th>Sentiment</th>
+                <th>Issue / Theme</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody">
+              <!-- JS will insert rows -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Urgent Reviews and Suggested Reply -->
+      <section class="dashboard-grid two-column">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Urgent Reviews Needing Reply</h3>
+              <p>High-priority negative reviews selected by AI</p>
+            </div>
+          </div>
+
+          <div class="urgent-list" id="urgentList">
+            <!-- JS will insert urgent reviews -->
+          </div>
+        </div>
+
+        <div class="card reply-card">
+          <div class="card-header">
+            <div>
+              <h3>AI Suggested Reply</h3>
+              <p>Auto-generated response for selected review</p>
+            </div>
+            <span class="ai-chip">AI</span>
+          </div>
+
+          <div class="selected-review">
+            <p class="label">Selected Review</p>
+            <p id="selectedReviewText">
+              “The serum bottle was leaking when I opened the package. Half the product was wasted.”
+            </p>
+          </div>
+
+          <div class="reply-box">
+            <p class="label">Suggested Reply</p>
+            <p id="suggestedReplyText">
+              Hi Priya, we are sorry for the inconvenience. We understand how disappointing it is to receive a leaked product. Please share your order ID so our team can arrange a replacement and investigate the packaging issue immediately.
+            </p>
+          </div>
+
+          <div class="reply-actions">
+            <button class="secondary-btn">Edit Reply</button>
+            <button class="primary-btn" id="copyReplyBtn">Copy Reply</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
